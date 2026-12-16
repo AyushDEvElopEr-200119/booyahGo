@@ -20,6 +20,11 @@ export const HomeIcon = ({ size = 28, ...p }: P) => (
     <path d="M3 11.5 12 4l9 7.5M5.5 9.5V20h13V9.5M10 20v-5h4v5M17 4v2.5M19 4v4" />
   </svg>
 );
+export const BuildingIcon = ({ size = 28, ...p }: P) => (
+  <svg {...base(size, p)}>
+    <path d="M5 20.5v-17h9v17M14 9h5v11.5M3 20.5h18M8 7.5h3M8 11h3M8 14.5h3M16.5 12.5v.5M16.5 16v.5" />
+  </svg>
+);
 export const CalendarIcon = ({ size = 28, ...p }: P) => (
   <svg {...base(size, p)}>
     <rect x="3.5" y="5" width="17" height="15" rx="1.5" />
@@ -88,6 +93,9 @@ export const LockIcon = ({ size = 20, ...p }: P) => (
 export const SignInIcon = ({ size = 20, ...p }: P) => (
   <svg {...base(size, p)}><circle cx="12" cy="12" r="9.5" /><path d="M7 12h10M13 8l4 4-4 4" /></svg>
 );
+export const SignOutIcon = ({ size = 20, ...p }: P) => (
+  <svg {...base(size, p)}><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M10 12h10M16 8l4 4-4 4" /></svg>
+);
 export const CheckIcon = ({ size = 14, ...p }: P) => (
   <svg {...base(size, p)} strokeWidth={3}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
 );
@@ -129,31 +137,6 @@ export const WarnCircle = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden>
     <circle cx="12" cy="12" r="10" fill="none" stroke="#bf7a24" strokeWidth="1.5" />
     <path d="M12 7v6.5M12 16.5v.5" stroke="#bf7a24" strokeWidth="2" strokeLinecap="round" />
-  </svg>
-);
-
-/* ---- Flags ---- */
-export const UKFlag = ({ size = 32 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 60 60" aria-label="English (UK)">
-    <defs><clipPath id="ukc"><circle cx="30" cy="30" r="30" /></clipPath></defs>
-    <g clipPath="url(#ukc)">
-      <rect width="60" height="60" fill="#012169" />
-      <path d="M0 0l60 60M60 0L0 60" stroke="#fff" strokeWidth="12" />
-      <path d="M0 0l60 60M60 0L0 60" stroke="#C8102E" strokeWidth="5" />
-      <path d="M30 0v60M0 30h60" stroke="#fff" strokeWidth="18" />
-      <path d="M30 0v60M0 30h60" stroke="#C8102E" strokeWidth="10" />
-    </g>
-  </svg>
-);
-export const INFlag = ({ size = 24 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 60 60" aria-label="India">
-    <defs><clipPath id="inc"><circle cx="30" cy="30" r="30" /></clipPath></defs>
-    <g clipPath="url(#inc)">
-      <rect width="60" height="20" fill="#FF9933" />
-      <rect y="20" width="60" height="20" fill="#fff" />
-      <rect y="40" width="60" height="20" fill="#138808" />
-      <circle cx="30" cy="30" r="6" fill="none" stroke="#000080" strokeWidth="1.5" />
-    </g>
   </svg>
 );
 

@@ -11,7 +11,7 @@ const MORE = ["Arabic", "Bengali", "Chinese", "French", "German", "Gujarati", "I
 
 export default function LanguagesStep() {
   const router = useRouter();
-  const { data, update } = useListing();
+  const { data, update, next } = useListing();
   const [extra, setExtra] = useState<string[]>(data.languages.filter((l) => !DEFAULTS.includes(l)));
   const [adding, setAdding] = useState(false);
   const [pick, setPick] = useState("");
@@ -60,7 +60,7 @@ export default function LanguagesStep() {
           </div>
           <div className="spacer-lg" />
         </div>
-        <WizardActions back="/list-property/photos" disabled={data.languages.length === 0} onContinue={() => router.push("/list-property/review")} />
+        <WizardActions back="/list-property/photos" disabled={data.languages.length === 0} onContinue={() => router.push(next("/list-property/details"))} />
       </main>
     </WizardShell>
   );

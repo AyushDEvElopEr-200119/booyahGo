@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { BRAND } from "@/lib/brand";
 import Logo from "./Logo";
-import { CheckIcon, INFlag, UserIcon } from "./Icons";
+import AccountMenu from "./AccountMenu";
+import CountryPicker from "./CountryPicker";
+import { CheckIcon } from "./Icons";
 
 export const SECTIONS = ["Basic information", "Photos", "Property setup", "Pricing and calendar", "Legal information", "Review and complete"];
 
@@ -67,9 +69,9 @@ export default function WizardShell({ children, progress }: { children: React.Re
             <b>{SECTIONS[current]}</b>{subSteps > 1 && ` · Step ${subIndex + 1} of ${subSteps}`}
           </span>
           <span className="spacer" />
-          <button className="chip" type="button"><INFlag size={18} /> EN</button>
+          <CountryPicker look="chip" start="IN" />
           <a href="#" className="chip">Help</a>
-          <Link href="/sign-in" className="chip" aria-label="Account"><UserIcon size={18} /></Link>
+          <AccountMenu look="chip" />
           <Link href="/dashboard" className="chip">Save &amp; exit</Link>
         </header>
         {children}

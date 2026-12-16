@@ -9,7 +9,7 @@ import { BRAND } from "@/lib/brand";
 
 export default function ChannelManagerStep() {
   const router = useRouter();
-  const { data, update } = useListing();
+  const { data, update, next } = useListing();
   return (
     <WizardShell progress={{ current: 0, subSteps: 6, subIndex: 5 }}>
       <main className="wz-body">
@@ -35,7 +35,7 @@ export default function ChannelManagerStep() {
           </div>
           <div className="spacer-lg" />
         </div>
-        <WizardActions back="/list-property/location" onContinue={() => router.push("/list-property/photos")} />
+        <WizardActions back="/list-property/location" onContinue={() => router.push(next("/list-property/photos"))} />
       </main>
     </WizardShell>
   );

@@ -1,11 +1,12 @@
 // Pre-compiles every page in dev so the first click on each one is instant.
 // Runs automatically alongside `npm run dev`.
-const ROUTES = [
-  "/sign-in", "/dashboard", "/sign-in/help", "/sign-up",
-  "/list-property", "/list-property/count", "/list-property/confirm", "/list-property/channels",
-  "/list-property/location", "/list-property/channel-manager", "/list-property/photos",
-  "/list-property/languages", "/list-property/review",
-];
+import { readdirSync } from "node:fs";
+
+// Every app/**/page.tsx is a route; "(group)" folders are not part of the URL.
+const ROUTES = readdirSync("app", { recursive: true })
+  .map((f) => String(f).replaceAll("\\", "/"))
+  .filter((f) => f.endsWith("/page.tsx"))
+  .map((f) => "/" + f.split("/").slice(0, -1).filter((p) => !p.startsWith("(")).join("/"));
 const BASE = `http://localhost:${process.env.PORT || 3000}`;
 
 async function waitForServer() {

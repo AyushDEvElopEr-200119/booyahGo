@@ -1,14 +1,14 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { STEPS } from "@/lib/listing";
+import { HUB_ROUTES } from "@/lib/nav";
 
 // All pages are small and static, so we prefetch them once the app is idle.
 // Every later click is served from the client cache with no network wait.
 const ROUTES = [
-  "/sign-in", "/dashboard", "/sign-in/help", "/sign-up",
-  "/list-property", "/list-property/count", "/list-property/confirm", "/list-property/channels",
-  "/list-property/location", "/list-property/channel-manager", "/list-property/photos",
-  "/list-property/languages", "/list-property/review",
+  ...HUB_ROUTES, "/sign-in", "/sign-in/help", "/sign-up",
+  "/list-property", "/list-property/count", "/list-property/confirm", ...STEPS.map((s) => s.path),
 ];
 
 export default function PrefetchRoutes() {

@@ -2,11 +2,13 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "./Icons";
+import { useListing } from "./ListingContext";
 
 export default function WizardActions({
   back, onContinue, disabled, label = "Continue", note,
 }: { back?: string; onContinue: () => void; disabled?: boolean; label?: string; note?: React.ReactNode }) {
   const router = useRouter();
+  const { reviewed } = useListing();
   const [pending, start] = useTransition();
   const [which, setWhich] = useState<"back" | "next" | null>(null);
 
@@ -25,7 +27,7 @@ export default function WizardActions({
         type="button" className="btn btn-primary push" disabled={disabled || pending}
         onClick={() => { setWhich("next"); start(() => onContinue()); }}
       >
-        {label} {pending && which === "next" ? <span className="spin" /> : <ChevronRight size={18} />}
+        {reviewed ? "Save and review" : label} {pending && which === "next" ? <span className="spin" /> : <ChevronRight size={18} />}
       </button>
     </div>
   );

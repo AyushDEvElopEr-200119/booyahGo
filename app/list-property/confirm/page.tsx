@@ -13,7 +13,7 @@ const LABEL = {
 
 export default function ConfirmStep() {
   const { pending, go } = useNav();
-  const { data } = useListing();
+  const { data, next } = useListing();
   const [one, many] = LABEL[data.propertyType];
   const art = { apartment: <ApartmentArt size={70} />, home: <HouseArt size={90} />, hotel: <HotelArt size={76} />, alternative: <TentArt size={90} /> }[data.propertyType];
 
@@ -36,7 +36,7 @@ export default function ConfirmStep() {
               <h2>{headline}</h2>
               <p>You can always change this later from your property settings.</p>
               <div className="btns">
-                <button className="btn btn-primary" disabled={pending} onClick={() => go("/list-property/channels")}>Continue {pending && <span className="spin" />}</button>
+                <button className="btn btn-primary" disabled={pending} onClick={() => go(next("/list-property/channels"))}>Continue {pending && <span className="spin" />}</button>
                 <button className="btn btn-ghost" disabled={pending} onClick={() => go("/list-property/count")}>No, I need to make a change</button>
               </div>
             </div>

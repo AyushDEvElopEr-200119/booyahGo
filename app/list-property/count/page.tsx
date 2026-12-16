@@ -10,7 +10,7 @@ const NOUN: Record<string, string> = { apartment: "apartments", home: "homes", h
 
 export default function CountStep() {
   const router = useRouter();
-  const { data, update } = useListing();
+  const { data, update, next } = useListing();
   const noun = NOUN[data.propertyType];
   const single = noun === "properties" ? "property" : noun.slice(0, -1);
   const n = data.numProperties;
@@ -55,7 +55,7 @@ export default function CountStep() {
           )}
           <div className="spacer-lg" />
         </div>
-        <WizardActions back="/list-property" disabled={invalid} onContinue={() => router.push("/list-property/confirm")} />
+        <WizardActions back="/list-property" disabled={invalid} onContinue={() => router.push(next("/list-property/confirm"))} />
       </main>
     </WizardShell>
   );

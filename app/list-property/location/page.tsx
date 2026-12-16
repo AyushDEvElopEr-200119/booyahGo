@@ -10,7 +10,7 @@ import { COUNTRIES, PLACES, mapEmbedUrl, type Place } from "@/lib/places";
 
 export default function LocationStep() {
   const router = useRouter();
-  const { data, update } = useListing();
+  const { data, update, next } = useListing();
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [hl, setHl] = useState(0);
@@ -41,7 +41,7 @@ export default function LocationStep() {
     setTouched(true);
     if (!addr || missing) return;
     update({ address: addr });
-    router.push("/list-property/channel-manager");
+    router.push(next("/list-property/channel-manager"));
   }
 
   const set = (k: keyof Address) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>

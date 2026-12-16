@@ -13,7 +13,7 @@ const NONE = "none";
 
 export default function ChannelsStep() {
   const router = useRouter();
-  const { data, update } = useListing();
+  const { data, update, next } = useListing();
   const [url, setUrl] = useState(data.listingUrl);
   const [imported, setImported] = useState(!!data.listingUrl);
   const sites = data.otherSites;
@@ -53,7 +53,7 @@ export default function ChannelsStep() {
           )}
           <div className="spacer-lg" />
         </div>
-        <WizardActions back="/list-property/confirm" disabled={sites.length === 0} onContinue={() => router.push("/list-property/location")} />
+        <WizardActions back="/list-property/confirm" disabled={sites.length === 0} onContinue={() => router.push(next("/list-property/location"))} />
       </main>
     </WizardShell>
   );

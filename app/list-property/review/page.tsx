@@ -1,39 +1,59 @@
 "use client";
 import Link from "next/link";
-import WizardShell from "@/components/WizardShell";
+import { useState } from "react";
 import { useListing } from "@/components/ListingContext";
+import WizardShell from "@/components/WizardShell";
+import { STEPS, stepInfo, summary } from "@/lib/listing";
+import { addProperty } from "@/lib/properties";
+import { useNav } from "@/lib/useNav";
 
 export default function ReviewStep() {
-  const { data } = useListing();
-  const a = data.address;
-  const rows: [string, string, string][] = [
-    ["Property type", data.propertyType[0].toUpperCase() + data.propertyType.slice(1), "/list-property"],
-    ["How many", data.count === "one" ? "One" : `${data.numProperties} (${data.sameAddress ? "same address" : "different addresses"})`, "/list-property/count"],
-    ["Listed elsewhere", data.otherSites.filter((s) => s !== "none").join(", ") || "Not listed", "/list-property/channels"],
-    ["Address", a ? [a.street, a.unit, a.city, a.postcode, a.country].filter(Boolean).join(", ") : "—", "/list-property/location"],
-    ["Channel manager", data.channelManager === "yes" ? "Yes" : "No", "/list-property/channel-manager"],
-    ["Photos", `${data.photos.length} uploaded`, "/list-property/photos"],
-    ["Languages", data.languages.join(", ") || "—", "/list-property/languages"],
-  ];
+  const { data, finish } = useListing();
+  const { pending, go } = useNav();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const s = stepInfo("/list-property/review");
+  const missing = STEPS.map((x) => ({ href: x.path, text: x.problem(data) })).filter((x) => x.text);
+
+  async function submit() {
+    setSaving(true);
+    const id = await addProperty(data);
+    if (id) { finish(); go(`/properties/${id}`); return; }
+    setSaving(false);
+    setError("Your browser couldn't save this property. Free up some space, or leave private browsing, and try again.");
+  }
+
   return (
-    <WizardShell progress={{ current: 2, subSteps: 7, subIndex: 1 }}>
+    <WizardShell progress={s.progress}>
       <main className="wz-body">
         <div className="wz-inner">
-          <p className="eyebrow">Checkpoint</p>
-          <h1 className="wz-title">Your progress so far</h1>
-          <p className="wz-lead">The next steps (pricing, legal information) aren&apos;t built yet. This is a frontend-only demo, so nothing is saved.</p>
-          <dl className="panel review-list" style={{ margin: 0 }}>
-            {rows.map(([k, v, href]) => (
-              <div key={k} className="review-row">
-                <dt>{k}</dt><dd>{v}</dd><Link href={href}>Edit</Link>
+          <p className="eyebrow">Review and complete</p>
+          <h1 className="wz-title">{s.title}</h1>
+          <p className="wz-lead">Use Edit to change an answer. Once you add the property, you can find it under My properties. It is saved in this browser only.</p>
+          <div className="wz-stack">
+            {missing.length > 0 && (
+              <div className="tip" role="status">
+                <h3>Still to do before you can finish</h3>
+                {missing.map((m) => <p key={m.href} style={{ marginBottom: 4 }}><Link href={m.href}>{m.text}</Link></p>)}
               </div>
+            )}
+            {summary(data, data.photos.length).map((sec) => (
+              <section key={sec.title} className="panel">
+                <h2>{sec.title}</h2>
+                <dl className="review-list">
+                  {sec.rows.map(([k, v, href]) => (
+                    <div key={k} className="review-row"><dt>{k}</dt><dd>{v}</dd><Link href={href} aria-label={`Edit ${k.toLowerCase()}`}>Edit</Link></div>
+                  ))}
+                </dl>
+              </section>
             ))}
-          </dl>
+          </div>
+          {error && <p className="error-text" role="alert" style={{ marginTop: 14 }}>{error}</p>}
           <div className="spacer-lg" />
         </div>
         <div className="wz-actions">
-          <Link href="/list-property/languages" className="btn btn-ghost">Back</Link>
-          <Link href="/dashboard" className="btn btn-primary push">Go to dashboard</Link>
+          <Link href={s.back!} className="btn btn-ghost">Back</Link>
+          <button type="button" className="btn btn-primary push" disabled={missing.length > 0 || saving || pending} onClick={submit}>Add property {(saving || pending) && <span className="spin" />}</button>
         </div>
       </main>
     </WizardShell>

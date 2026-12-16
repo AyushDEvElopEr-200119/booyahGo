@@ -11,7 +11,7 @@ const MAX_BYTES = 47 * 1024 * 1024;
 
 export default function PhotosStep() {
   const router = useRouter();
-  const { data, update } = useListing();
+  const { data, update, next } = useListing();
   const input = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   const [tipOpen, setTipOpen] = useState(true);
@@ -105,7 +105,7 @@ export default function PhotosStep() {
           back="/list-property/channel-manager"
           disabled={photos.length < MIN}
           note={photos.length < MIN ? `Add ${MIN - photos.length} more to continue` : "Looking great!"}
-          onContinue={() => router.push("/list-property/languages")}
+          onContinue={() => router.push(next("/list-property/languages"))}
         />
       </main>
     </WizardShell>

@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import AuthShell from "@/components/AuthShell";
 import { LockIcon, UserIcon } from "@/components/Icons";
+import { signIn } from "@/lib/account";
 
 export default function SignInPage() {
   const router = useRouter();
@@ -20,6 +21,7 @@ export default function SignInPage() {
       setStep("pass");
     } else {
       if (!password) return setError("Enter your password");
+      signIn(username);
       router.push("/dashboard"); // UI only – no real authentication
     }
   }
@@ -39,7 +41,7 @@ export default function SignInPage() {
               <input
                 id="username" autoFocus
                 className={`input ${error ? "input-error" : ""}`}
-                placeholder="Also known as 'Login name' and 'Login ID'"
+                placeholder="Your email or login name"
                 value={username}
                 onChange={(e) => { setUsername(e.target.value); setError(""); }}
               />

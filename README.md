@@ -20,8 +20,21 @@ Open http://localhost:3000 — it opens the sign-in page. Any username/password 
 |---|---|
 | `/` | Redirects to `/sign-in` (landing page) |
 | `/dashboard` | Dashboard |
+| `/pricing/*` | Calendar & pricing (8 pages) |
+| `/sign-up` | Three-step partner sign-up. Saves name, email and phone in the browser (`lib/account.ts`), never the password |
+| `/about`, `/privacy`, `/faqs` | Sidebar footer pages. The privacy text describes the browser-only version |
+| `/properties` | My properties, including ones added through the wizard (kept in this browser's storage) |
+| `/properties/[id]` | Everything entered for one added property |
+| `/reservations` | Reservations |
+| `/property/*` | Property (12 pages) |
+| `/inbox/*` | Inbox (3 pages) |
+| `/finance/*` | Finance (4 pages) |
 | `/sign-in`, `/sign-in/help`, `/sign-up` | Auth screens |
-| `/list-property` → `/count` → `/confirm` → `/channels` → `/location` → `/channel-manager` → `/photos` → `/languages` → `/review` | Listing wizard |
+| `/list-property` → … → `/review` | Listing form in 6 sections; step order and checks are in `lib/listing.ts`. Unfinished answers are kept in the browser |
+
+The sidebar pages live in `app/(hub)` and share one in-memory store (`components/hub/HubContext.tsx`), so an edit on one
+page shows up on the others until you refresh. Menu entries are in `lib/nav.ts`; sample data, including the fixed
+"today" date, is in `lib/hub.ts`.
 
 ## Deploy to Vercel
 

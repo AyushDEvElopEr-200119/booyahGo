@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { useNav } from "@/lib/useNav";
 import WizardShell from "@/components/WizardShell";
@@ -16,8 +17,8 @@ const TYPES: { type: Listing["propertyType"]; title: string; desc: string; art: 
 export default function ChooseType() {
   const { pending, go } = useNav();
   const [picked, setPicked] = useState<string | null>(null);
-  const { update } = useListing();
-  const pick = (t: Listing["propertyType"]) => { setPicked(t); update({ propertyType: t }); go("/list-property/count"); };
+  const { update, next, resume, reset } = useListing();
+  const pick = (t: Listing["propertyType"]) => { setPicked(t); update({ propertyType: t }); go(next("/list-property/count")); };
 
   return (
     <WizardShell progress={{ current: 0, subSteps: 6, subIndex: 0 }}>
@@ -26,6 +27,13 @@ export default function ChooseType() {
           <p className="eyebrow">Let&apos;s get started</p>
           <h1 className="wz-title">List your property on {BRAND} and start welcoming guests in no time!</h1>
           <p className="wz-lead">To get started, choose the type of property you want to list on {BRAND}.</p>
+          {resume && (
+            <div className="notice draft-note">
+              <span>You have an unfinished property.</span>
+              <Link href={resume} className="btn btn-primary btn-sm">Continue where you left off</Link>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={reset}>Start again</button>
+            </div>
+          )}
           <div className="types">
             {TYPES.map((t) => (
               <button key={t.type} type="button" className={`type ${t.featured ? "featured" : ""}`} onClick={() => pick(t.type)} disabled={pending}>

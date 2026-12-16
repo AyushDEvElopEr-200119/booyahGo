@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { BRAND, BRAND_AR } from "@/lib/brand";
 import Logo from "./Logo";
-import { CheckIcon, INFlag } from "./Icons";
+import CountryPicker from "./CountryPicker";
+import { CheckIcon } from "./Icons";
 
 export default function AuthShell({ children }: { children: React.ReactNode }) {
   return (
@@ -23,7 +24,7 @@ export default function AuthShell({ children }: { children: React.ReactNode }) {
 
       <main className="auth-pane">
         <div className="auth-top">
-          <button className="chip" type="button"><INFlag size={18} /> India · EN</button>
+          <CountryPicker look="named" start="IN" />
           <Link href="/sign-in/help" className="chip">Help</Link>
         </div>
         <div className="auth-form">{children}</div>
@@ -38,7 +39,7 @@ export function AuthLegal() {
     <div className="auth-legal">
       <p>
         By signing in or creating an account, you agree with our <a href="#">Terms &amp; conditions</a> and{" "}
-        <a href="#">Privacy notice</a>
+        <Link href="/privacy">Privacy notice</Link>
       </p>
       <p>All rights reserved. Copyright (2006 - {new Date().getFullYear()}) - {BRAND}™</p>
     </div>
