@@ -32,7 +32,7 @@ export default function ConfirmStep() {
           <section className="panel confirm">
             <div className="visual"><span className="spark" />{art}</div>
             <div className="body">
-              <span className="pill pill-green">You&apos;re listing</span>
+              <span className="pill pill-ok">You&apos;re listing</span>
               <h2>{headline}</h2>
               <p>You can always change this later from your property settings.</p>
               <div className="btns">

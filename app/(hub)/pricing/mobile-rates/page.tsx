@@ -24,7 +24,7 @@ export default function MobileRatesPage() {
             <>
               <Card title="Discount" sub="At least 10% is needed for the mobile label.">
                 <label className="row-wrap">
-                  <input type="range" min={10} max={40} value={draft.discount} aria-label="Discount percentage" style={{ flex: 1, accentColor: "var(--green-800)", minWidth: 180 }} onChange={(e) => patch({ discount: +e.target.value })} />
+                  <input type="range" min={10} max={40} value={draft.discount} aria-label="Discount percentage" style={{ flex: 1, accentColor: "var(--ink-800)", minWidth: 180 }} onChange={(e) => patch({ discount: +e.target.value })} />
                   <b style={{ fontSize: 26, minWidth: 64, textAlign: "right" }}>{draft.discount}%</b>
                 </label>
               </Card>
@@ -54,7 +54,7 @@ export default function MobileRatesPage() {
                   <b style={{ textTransform: "capitalize" }}>{state.general.name}</b>
                   <p className="muted" style={{ fontSize: 13 }}>{room.name}, 1 night</p>
                   <div className="mt">
-                    {draft.on && <span className="pill pill-amber">Mobile rate, {draft.discount}% off</span>}
+                    {draft.on && <span className="pill pill-warn">Mobile rate, {draft.discount}% off</span>}
                     <p>{draft.on && <s>{inr(room.price)} </s>}<span className="now">{inr(room.price * (draft.on ? 1 - draft.discount / 100 : 1))}</span></p>
                   </div>
                 </div>

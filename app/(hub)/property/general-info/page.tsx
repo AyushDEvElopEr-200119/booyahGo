@@ -35,7 +35,7 @@ export default function GeneralInfoPage() {
     <Page section="Property" title="General info & property status" lead="Your property's name, address and whether guests can book it.">
       <Card
         title="Property status"
-        aside={<span className={`pill ${live.open ? "pill-green" : "pill-amber"}`}><span className="dot-status" /> {live.open ? "Open for bookings" : live.confirmed ? "Closed" : "Not open yet"}</span>}
+        aside={<span className={`pill ${live.open ? "pill-ok" : "pill-warn"}`}><span className="dot-status" /> {live.open ? "Open for bookings" : live.confirmed ? "Closed" : "Not open yet"}</span>}
       >
         {!live.confirmed ? (
           <>

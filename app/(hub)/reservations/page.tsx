@@ -6,7 +6,7 @@ import { Card, downloadCsv, Empty, Field, Modal, Page, Segmented, Select, Stat, 
 import { addDays, COMMISSION, fmtDate, inr, nightsOf, plural, roomName, stageOf, TODAY, type Reservation } from "@/lib/hub";
 
 type DateKey = "from" | "to" | "booked";
-const PILL: Record<string, string> = { Upcoming: "pill-green", "Staying now": "pill-amber", "Checked out": "pill-grey", Cancelled: "pill-red", "No-show": "pill-red" };
+const PILL: Record<string, string> = { Upcoming: "pill-ok", "Staying now": "pill-warn", "Checked out": "pill-grey", Cancelled: "pill-red", "No-show": "pill-red" };
 
 export default function ReservationsPage() {
   const { state, set } = useHub();

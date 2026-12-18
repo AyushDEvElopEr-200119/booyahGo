@@ -2,12 +2,20 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Empty, Page } from "@/components/hub/ui";
-import { ChevronDown, SearchIcon } from "@/components/Icons";
+import { BuildingIcon, CalendarIcon, ChevronDown, ChevronRight, FinanceIcon, LockIcon, SearchIcon, UserIcon } from "@/components/Icons";
 import { BRAND } from "@/lib/brand";
 import { COMMISSION, plural } from "@/lib/hub";
 import { MIN_PHOTOS } from "@/lib/listing";
 
 type Faq = { q: string; a: string; href?: string; link?: string };
+const ICONS: Record<string, React.ReactNode> = {
+  "Adding a property": <BuildingIcon size={18} />,
+  "Calendar and prices": <CalendarIcon size={18} />,
+  "Reservations and guests": <UserIcon size={18} />,
+  Money: <FinanceIcon size={18} />,
+  "Your information": <LockIcon size={18} />,
+};
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, "-");
 const GROUPS: { title: string; items: Faq[] }[] = [
   { title: "Adding a property", items: [
     { q: "How do I add a property?", a: "Choose Add new property and answer the questions in each step. At the end you can check everything before you add it.", href: "/list-property", link: "Add a property" },
@@ -51,27 +59,50 @@ export default function FaqsPage() {
   return (
     <Page section="Help" title="Frequently asked questions" lead="Quick answers about listing, prices, guests and payments.">
       <div className="faq">
-        <div className="input-icon faq-search">
-          <SearchIcon size={18} />
-          <input className="input" type="search" aria-label="Search the questions" placeholder="Search, for example photos or invoice" value={query} onChange={(e) => setQuery(e.target.value)} />
-        </div>
-        <p className="hint" role="status">{words.length > 0 && plural(found, "answer")}</p>
+        <section className="faq-hero">
+          <div className="faq-search">
+            <SearchIcon size={20} />
+            <input type="search" aria-label="Search the questions" placeholder="Search, for example photos or invoice" value={query} onChange={(e) => setQuery(e.target.value)} />
+          </div>
+          <p className="faq-status" role="status">{words.length > 0 ? plural(found, "answer") : `${GROUPS.reduce((n, g) => n + g.items.length, 0)} answers in ${GROUPS.length} topics`}</p>
+          <nav className="faq-topics" aria-label="Topics">
+            {GROUPS.map((g) => <a key={g.title} href={`#${slug(g.title)}`}>{ICONS[g.title]}{g.title}</a>)}
+          </nav>
+        </section>
 
-        {groups.map((g) => (
-          <section key={g.title}>
-            <h2>{g.title}</h2>
-            <div className="faq-list">
-              {g.items.map((f) => (
-                // Keyed on searching, so results open while you search and close again after
-                <details key={`${f.q}${words.length > 0}`} open={words.length > 0}>
-                  <summary>{f.q}<ChevronDown size={16} /></summary>
-                  <div><p>{f.a}</p>{f.href && <Link href={f.href}>{f.link}</Link>}</div>
-                </details>
-              ))}
-            </div>
-          </section>
-        ))}
-        {!found && <Empty title="No answers match your search" text="Try a shorter or different word." />}
+        <div className="faq-body">
+          <aside className="faq-nav" aria-label="Jump to a topic">
+            {groups.map((g) => (
+              <a key={g.title} href={`#${slug(g.title)}`}>
+                <span className="ic">{ICONS[g.title]}</span>
+                <span className="grow">{g.title}</span>
+                <b>{g.items.length}</b>
+              </a>
+            ))}
+          </aside>
+
+          <div className="faq-groups">
+            {groups.map((g) => (
+              <section key={g.title} id={slug(g.title)} className="faq-card">
+                <header>
+                  <span className="ic">{ICONS[g.title]}</span>
+                  <h2>{g.title}</h2>
+                  <span className="count">{plural(g.items.length, "question")}</span>
+                </header>
+                <div className="faq-list">
+                  {g.items.map((f) => (
+                    // Keyed on searching, so results open while you search and close again after
+                    <details key={`${f.q}${words.length > 0}`} open={words.length > 0}>
+                      <summary>{f.q}<span className="chev" aria-hidden="true"><ChevronDown size={16} /></span></summary>
+                      <div><p>{f.a}</p>{f.href && <Link href={f.href} className="faq-go">{f.link}<ChevronRight size={14} /></Link>}</div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            ))}
+            {!found && <div className="card"><Empty title="No answers match your search" text="Try a shorter or different word." /></div>}
+          </div>
+        </div>
       </div>
     </Page>
   );

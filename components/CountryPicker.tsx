@@ -45,7 +45,7 @@ export default function CountryPicker({ look, start }: { look: "round" | "chip" 
             <SearchIcon size={18} />
             <input className="input" type="search" aria-label="Search countries" placeholder="Search countries" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
-          <ul className="countries">
+          <ul className="countries" data-lenis-prevent>
             {list.map((c) => (
               <li key={c.code}>
                 <button type="button" aria-pressed={c.code === current.code} onClick={() => { save(c.code); close(); }}>

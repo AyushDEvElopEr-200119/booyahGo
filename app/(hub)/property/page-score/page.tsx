@@ -29,7 +29,7 @@ export default function PageScorePage() {
             <div key={t.label} className="taskrow">
               <span className="tick" />
               <div className="grow"><b>{t.label}</b><small>{t.text}</small></div>
-              <span className="pill pill-amber">+{t.pts}%</span>
+              <span className="pill pill-warn">+{t.pts}%</span>
               <Link href={t.href} className="btn btn-primary btn-sm" aria-label={`Start: ${t.label}`}>Start</Link>
             </div>
           ))}

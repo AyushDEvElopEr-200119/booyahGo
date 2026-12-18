@@ -43,7 +43,7 @@ export default function InvoicesPage() {
               {list.map((i) => (
                 <tr key={i.id}>
                   <td><b>{i.id}</b></td><td className="nowrap">{fmtMonth(i.month)}</td><td className="nowrap">{fmtDate(i.issued)}</td><td className="nowrap">{fmtDate(i.due)}</td>
-                  <td><span className={`pill ${i.paid ? "pill-green" : "pill-amber"}`}>{i.paid ? "Paid" : "To pay"}</span></td>
+                  <td><span className={`pill ${i.paid ? "pill-ok" : "pill-warn"}`}>{i.paid ? "Paid" : "To pay"}</span></td>
                   <td className="r">{inr(i.amount)}</td>
                   <td className="r"><button className="link-btn" aria-label={`View invoice ${i.id}`} onClick={() => setOpenId(i.id)}>View</button> <button className="link-btn" style={{ marginLeft: 12 }} aria-label={`Download ${i.id}`} onClick={() => csv(i)}>Download</button></td>
                 </tr>

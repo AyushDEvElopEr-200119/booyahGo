@@ -17,7 +17,7 @@ export default function PropertiesPage() {
 
   return (
     <Page
-      section="Manage" title="My properties" lead="Every property you have added to Nook."
+      section="Manage" title="My properties" lead="Every property you have added to BooyahGo."
       actions={<Link href="/list-property" className="btn btn-primary btn-sm">Add new property</Link>}
     >
       <div className="cards">
@@ -26,7 +26,7 @@ export default function PropertiesPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <Link href={`/properties/${p.id}`} className="pic" tabIndex={-1} aria-hidden>{p.photo ? <img src={p.photo} alt="" /> : <ImageIcon size={44} />}</Link>
             <div className="in">
-              <span className="pill pill-amber"><span className="dot-status" /> Not open yet</span>
+              <span className="pill pill-warn"><span className="dot-status" /> Not open yet</span>
               <h2><Link href={`/properties/${p.id}`}>{p.name}</Link></h2>
               <p className="muted">{p.address}</p>
               <p className="hint">ID {p.id}, added {fmtDate(p.addedOn)}</p>
@@ -41,7 +41,7 @@ export default function PropertiesPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <div className="pic"><img src={state.photos[0]?.url ?? "/property.jpg"} alt="" /></div>
           <div className="in">
-            <span className={`pill ${g.open ? "pill-green" : "pill-amber"}`}><span className="dot-status" /> {g.open ? "Open for bookings" : g.confirmed ? "Closed" : "Not open yet"}</span>
+            <span className={`pill ${g.open ? "pill-ok" : "pill-warn"}`}><span className="dot-status" /> {g.open ? "Open for bookings" : g.confirmed ? "Closed" : "Not open yet"}</span>
             <h2 style={{ textTransform: "capitalize" }}>{g.name}</h2>
             <p className="muted">{g.street}, {g.postcode} {g.city}, {g.country}</p>
             <p className="hint">ID {g.id}</p>

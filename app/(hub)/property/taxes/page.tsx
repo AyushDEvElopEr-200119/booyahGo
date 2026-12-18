@@ -48,7 +48,7 @@ export default function TaxesPage() {
                 {state.charges.map((c) => (
                   <tr key={c.id}>
                     <td><b>{c.name}</b></td><td>{show(c)}</td>
-                    <td><span className={`pill ${c.included ? "pill-green" : "pill-amber"}`}>{c.included ? "Included" : "Added on top"}</span></td>
+                    <td><span className={`pill ${c.included ? "pill-ok" : "pill-warn"}`}>{c.included ? "Included" : "Added on top"}</span></td>
                     <td className="r">
                       <button className="link-btn" aria-label={`Edit ${c.name}`} onClick={() => setEdit(c)}>Edit</button>{" "}
                       <button className="link-btn danger" style={{ marginLeft: 12 }} aria-label={`Remove ${c.name}`} onClick={() => set("charges", (l) => l.filter((x) => x.id !== c.id), `${c.name} removed`)}>Remove</button>

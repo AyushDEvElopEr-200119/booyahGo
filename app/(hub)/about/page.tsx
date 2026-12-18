@@ -20,7 +20,7 @@ export default function AboutPage() {
     <Page section="About Us" title={`What ${BRAND} is for`} lead="Who we build for, and how it works.">
       <section className="ab-hero">
         <p>A small place deserves the same good tools as a big hotel. {BRAND} Partner Hub puts them in one calm, simple place.</p>
-        <Logo tone="light" height={120} />
+        <Logo height={120} />
       </section>
 
       <section className="ab-sec">

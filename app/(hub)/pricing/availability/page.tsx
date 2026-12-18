@@ -63,8 +63,8 @@ export default function AvailabilityPage() {
           </table>
         </div>
         <div className="legend mt" style={{ paddingTop: 24 }}>
-          <span><i style={{ background: "var(--green-100)" }} /> 2 or more left</span>
-          <span><i style={{ background: "var(--amber-100)" }} /> 1 left or sold out</span>
+          <span><i style={{ background: "var(--tint-100)" }} /> 2 or more left</span>
+          <span><i style={{ background: "var(--sky-100)" }} /> 1 left or sold out</span>
           <span><i className="hatch" /> Closed</span>
         </div>
       </Card>

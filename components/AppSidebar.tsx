@@ -34,7 +34,7 @@ export default function AppSidebar() {
 
   return (
     <aside className={`side ${menuOpen ? "menu-open" : ""}`}>
-      <Link href="/dashboard" className="brand" aria-label={`${BRAND} home`}><Logo tone="light" height={62} /></Link>
+      <Link href="/dashboard" className="brand" aria-label={`${BRAND} home`}><Logo height={62} /></Link>
       <button className="btn btn-light btn-sm side-toggle" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close menu" : "Menu"}</button>
 
       <div className="prop-switch">
@@ -82,7 +82,7 @@ export default function AppSidebar() {
       </nav>
 
       <div className="side-foot">
-        <Link href="/list-property" className="btn btn-amber btn-sm">+ Add new property</Link>
+        <Link href="/list-property" className="btn btn-accent btn-sm">+ Add new property</Link>
         <a href="#" className="btn btn-light btn-sm">Share your feedback</a>
         <nav aria-label="About and help">
           {FOOTER.map((l) => <Link key={l.href} href={l.href} aria-current={path === l.href ? "page" : undefined}>{l.label}</Link>)}

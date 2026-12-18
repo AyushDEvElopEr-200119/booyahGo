@@ -76,7 +76,7 @@ export default function CalendarPage() {
           <div className="legend">
             <span><i style={{ background: "#fff" }} /> Open</span>
             <span><i className="hatch" /> Closed</span>
-            <span><i style={{ background: "var(--amber-50)" }} /> Sold out</span>
+            <span><i style={{ background: "var(--sky-50)" }} /> Sold out</span>
           </div>
         </Card>
 

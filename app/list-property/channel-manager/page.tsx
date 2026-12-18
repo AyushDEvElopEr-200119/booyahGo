@@ -26,10 +26,10 @@ export default function ChannelManagerStep() {
           </div>
 
           <div className="opts" role="radiogroup">
-            <OptionCard selected={data.channelManager === "yes"} onSelect={() => update({ channelManager: "yes" })} icon={<ListIcon size={28} style={{ color: "var(--green-800)" }} />} sub="We'll guide you through connecting it after setup">
+            <OptionCard selected={data.channelManager === "yes"} onSelect={() => update({ channelManager: "yes" })} icon={<ListIcon size={28} style={{ color: "var(--ink-800)" }} />} sub="We'll guide you through connecting it after setup">
               Yes, I will connect this listing to my channel manager
             </OptionCard>
-            <OptionCard selected={data.channelManager === "no"} onSelect={() => update({ channelManager: "no" })} icon={<span style={{ position: "relative", color: "var(--amber)" }}><CalendarIcon size={28} /><CloseIcon size={12} style={{ position: "absolute", right: -4, bottom: -2 }} /></span>} sub="You can manage availability directly in Nook">
+            <OptionCard selected={data.channelManager === "no"} onSelect={() => update({ channelManager: "no" })} icon={<span style={{ position: "relative", color: "var(--sky)" }}><CalendarIcon size={28} /><CloseIcon size={12} style={{ position: "absolute", right: -4, bottom: -2 }} /></span>} sub="You can manage availability directly in BooyahGo">
               No, I won&apos;t be using a channel manager at this time
             </OptionCard>
           </div>

@@ -141,8 +141,8 @@ export const WarnCircle = ({ size = 18 }: { size?: number }) => (
 );
 
 /* ---- Property illustrations (blue, flat) ---- */
-const NAVY = "#0f4a3d";
-const BLUE = "#d8923a";
+const NAVY = "#0d3a9b";
+const BLUE = "#12a8ec";
 export const ApartmentArt = ({ size = 48 }: { size?: number }) => (
   <svg width={size} height={size * 1.2} viewBox="0 0 40 48" aria-hidden>
     <path d="M2 10 8 2h24l6 8z" fill={NAVY} />
@@ -163,8 +163,8 @@ export const HouseArt = ({ size = 52 }: { size?: number }) => (
 export const MultiHouseArt = ({ size = 52 }: { size?: number }) => (
   <svg width={size} height={size * 0.8} viewBox="0 0 60 48" aria-hidden>
     <g opacity=".45">
-      <path d="M2 22 14 12l12 10z" fill={NAVY} /><rect x="5" y="22" width="18" height="18" fill="#d7e6e0" />
-      <path d="M34 22 46 12l12 10z" fill={NAVY} /><rect x="37" y="22" width="18" height="18" fill="#d7e6e0" />
+      <path d="M2 22 14 12l12 10z" fill={NAVY} /><rect x="5" y="22" width="18" height="18" fill="#e6eefb" />
+      <path d="M34 22 46 12l12 10z" fill={NAVY} /><rect x="37" y="22" width="18" height="18" fill="#e6eefb" />
     </g>
     <path d="M14 20 30 7l16 13z" fill={NAVY} />
     <rect x="18" y="20" width="24" height="24" fill="#fff" stroke={NAVY} strokeWidth="2" />

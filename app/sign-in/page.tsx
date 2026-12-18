@@ -28,9 +28,9 @@ export default function SignInPage() {
 
   return (
     <AuthShell>
-      <p className="eyebrow">Partner Hub</p>
-      <h1 style={{ marginTop: 6 }}>Sign in to manage your property</h1>
-      <p className="sub">Welcome back. Pick up right where you left off.</p>
+      <p className="eyebrow">Welcome back</p>
+      <h1 style={{ marginTop: 6 }}>Sign in to your partner hub</h1>
+      <p className="sub">Pick up right where you left off with your property, bookings and payouts.</p>
 
       <form onSubmit={submit} noValidate>
         {step === "user" ? (
@@ -78,10 +78,10 @@ export default function SignInPage() {
         <Link href="/sign-in/help">Having trouble signing in?</Link>
       </p>
 
-      <div className="divider">New to Nook?</div>
+      <div className="divider">New to BooyahGo?</div>
       <Link href="/sign-up" className="btn btn-ghost btn-block">Create your partner account</Link>
       <p className="hint" style={{ textAlign: "center", marginTop: 16 }}>
-        Do you have questions about your property or the extranet? Visit <a href="#">Partner Help</a>.
+        Questions about your property? Visit <a href="#">Partner Help</a>.
       </p>
     </AuthShell>
   );

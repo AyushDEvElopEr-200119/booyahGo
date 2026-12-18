@@ -4,14 +4,19 @@ import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useHub } from "@/components/hub/HubContext";
 import { Card, Empty, Modal, Page } from "@/components/hub/ui";
-import { CheckIcon, ChevronLeft, ChevronRight, CloseIcon, PinIcon } from "@/components/Icons";
+import { CheckIcon, ChevronLeft, ChevronRight, CloseIcon, HomeIcon, ImageIcon, InfoIcon, ListIcon, LockIcon, PinIcon, UserIcon } from "@/components/Icons";
 import { COMMISSION, fmtDate, inr, plural } from "@/lib/hub";
 import { bedCount, summary } from "@/lib/listing";
 import { mapEmbedUrl } from "@/lib/places";
 import { loadPhotos, loadProperties, removeProperty, type AddedProperty } from "@/lib/properties";
 
-function Section({ title, aside, children }: { title: string; aside?: React.ReactNode; children: React.ReactNode }) {
-  return <section className="pd-sec"><div className="pd-sec-head"><h2>{title}</h2>{aside}</div>{children}</section>;
+function Section({ title, icon, aside, children }: { title: string; icon: React.ReactNode; aside?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="pd-sec">
+      <div className="pd-sec-head"><span className="pd-ic" aria-hidden>{icon}</span><h2>{title}</h2>{aside}</div>
+      {children}
+    </section>
+  );
 }
 
 export default function PropertyDetailsPage() {
@@ -74,13 +79,14 @@ export default function PropertyDetailsPage() {
               <img src={src} alt="" />
             </button>
           ))}
-          <button className="btn btn-ghost btn-sm pd-all" onClick={() => setBig(0)}>{photos.length === 1 ? "View photo" : `Show all ${photos.length} photos`}</button>
+          <button className="btn btn-sm pd-all" onClick={() => setBig(0)}><ImageIcon size={16} />{photos.length === 1 ? "View photo" : `Show all ${photos.length} photos`}</button>
         </div>
       )}
 
       <div className="pd">
         <div className="pd-main">
-          <section className="pd-sec">
+          <section className="pd-sec pd-intro">
+            <span className="eyebrow">Overview</span>
             <h2 className="pd-lead">{p.type}{a?.city ? ` in ${a.city}` : ""}{p.units > 1 ? `, ${p.units} properties` : ""}</h2>
             {facts.length > 0 && <ul className="pd-facts">{facts.map(([n, label]) => <li key={label}><b>{n}</b> {label}</li>)}</ul>}
             {l?.description && <p className="pd-text">{l.description}</p>}
@@ -88,20 +94,20 @@ export default function PropertyDetailsPage() {
 
           {l && (
             <>
-              <Section title="Where guests sleep">
+              <Section title="Where guests sleep" icon={<HomeIcon size={18} />}>
                 <ul className="pd-beds">
                   {l.bedrooms.map((_, i) => (
-                    <li key={i}><b>Bedroom {i + 1}</b>{text[`Bedroom ${i + 1}`].split(", ").map((t) => <span key={t}>{t}</span>)}</li>
+                    <li key={i}><span className="pd-bed-n">{i + 1}</span><b>Bedroom {i + 1}</b>{text[`Bedroom ${i + 1}`].split(", ").map((t) => <span key={t}>{t}</span>)}</li>
                   ))}
                 </ul>
               </Section>
 
-              <Section title="Facilities">
+              <Section title="Facilities" icon={<ListIcon size={18} />}>
                 <ul className="pd-ticks">{l.facilities.map((f) => <li key={f}><CheckIcon size={16} />{f}</li>)}</ul>
                 {rows(pick("Breakfast", "Parking"))}
               </Section>
 
-              <Section title="House rules">
+              <Section title="House rules" icon={<InfoIcon size={18} />}>
                 <div className="pd-times">
                   <div><span>Check-in</span><b>{l.inFrom} to {l.inTo}</b></div>
                   <div><span>Check-out</span><b>{l.outFrom} to {l.outTo}</b></div>
@@ -111,14 +117,14 @@ export default function PropertyDetailsPage() {
                 </ul>
               </Section>
 
-              <Section title={`Hosted by ${l.hostName}`}>
+              <Section title={`Hosted by ${l.hostName}`} icon={<UserIcon size={18} />}>
                 {l.hostAbout && <p className="pd-text">{l.hostAbout}</p>}
                 <p>Speaks {l.languages.join(", ")}</p>
               </Section>
             </>
           )}
 
-          <Section title="Location">
+          <Section title="Location" icon={<PinIcon size={18} />}>
             <p className="pd-addr"><PinIcon size={18} /> <span>{p.address}</span></p>
             {l?.neighbourhood && <p className="pd-text">{l.neighbourhood}</p>}
             {a && <div className="hub-map"><iframe title="Property location" src={mapEmbedUrl(a.lat, a.lon, 14)} loading="lazy" /></div>}
@@ -126,12 +132,14 @@ export default function PropertyDetailsPage() {
         </div>
 
         <aside className="pd-side">
-          <div className="card pd-price">
-            <span className="pill pill-amber"><span className="dot-status" /> Not open yet</span>
+          <div className="pd-price">
+            <div className="pd-price-top">
+              <span className="pd-status"><span className="dot-status" /> Not open yet</span>
+              {l && <p className="pd-amount"><b>{inr(l.price)}</b> per night</p>}
+              {l && <p className="pd-earn">You earn {inr(l.price * (1 - COMMISSION))} after {COMMISSION * 100}% commission</p>}
+            </div>
             {l && (
               <>
-                <p className="pd-amount"><b>{inr(l.price)}</b> per night</p>
-                <p className="pd-earn">You earn {inr(l.price * (1 - COMMISSION))} after {COMMISSION * 100}% commission</p>
                 {rows([
                   ["Non-refundable", l.nonRefundable ? `${off(l.nonRefundableOff)} (${l.nonRefundableOff}% off)` : "Not offered"],
                   ["7 nights or more", l.weekly ? `${off(l.weeklyOff)} (${l.weeklyOff}% off)` : "No discount"],
@@ -144,8 +152,8 @@ export default function PropertyDetailsPage() {
         </aside>
       </div>
 
-      <section className="card pd-private">
-        <div className="pd-sec-head"><h2>Your records</h2><span className="muted">Guests don&apos;t see this</span></div>
+      <section className="pd-private">
+        <div className="pd-sec-head"><span className="pd-ic" aria-hidden><LockIcon size={18} /></span><h2>Your records</h2><span className="pd-private-tag">Guests don&apos;t see this</span></div>
         <div className="pd-cols">
           {l && <div><h3>Owner and legal</h3>{rows(pick("Owner", "Email", "Phone", "Billing address", "Tax registered", "Licence", "Agreement"))}</div>}
           <div>

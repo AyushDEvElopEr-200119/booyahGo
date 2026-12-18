@@ -1,36 +1,65 @@
 import Link from "next/link";
-import { BRAND, BRAND_AR } from "@/lib/brand";
+import { BRAND } from "@/lib/brand";
 import Logo from "./Logo";
 import CountryPicker from "./CountryPicker";
-import { CheckIcon } from "./Icons";
+import AuthMotion from "./AuthMotion";
+import SmoothScroll from "./SmoothScroll";
+import { CalendarIcon, QuickIcon, UserIcon } from "./Icons";
+import "./auth.css";
+
+/** Looping background video for the left panel (muted, no sound needed). POSTER shows while it loads, if it fails, or for reduced motion. */
+// Clip: "Dynamic Ocean Waves Captured from Above" by nehayaldesin, Pexels (free license), video 29285421.
+// Re-encoded to 720p/30fps with no audio and a crossfaded seamless loop.
+const VIDEO = "/auth-hero.mp4";
+const POSTER = "/auth-hero-poster.jpg";
+
+/** Splits a line into masked words so GSAP can slide each one up. */
+function Words({ text }: { text: string }) {
+  return <>{text.split(" ").map((w, i) => <span key={i}>{i > 0 && " "}<span className="au-w"><span>{w}</span></span></span>)}</>;
+}
+
+const POINTS = [
+  { icon: <QuickIcon size={16} />, t: "List in minutes with a guided setup" },
+  { icon: <CalendarIcon size={16} />, t: "Instant bookings, no back-and-forth" },
+  { icon: <UserIcon size={16} />, t: "Partner support whenever you need it" },
+];
 
 export default function AuthShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="auth">
-      <aside className="auth-brand">
-        <span className="orb o1" /><span className="orb o2" /><span className="orb o3" />
-        <Link href="/sign-in" aria-label={`${BRAND} home`} style={{ position: "relative", alignSelf: "flex-start" }}>
-          <Logo tone="light" height={88} />
-        </Link>
-        <h2>Your property, <em>beautifully</em> managed.</h2>
-        <p className="lead">List your place, keep your calendar in sync and welcome guests — all from one calm, simple hub.</p>
-        <ul>
-          <li><span><CheckIcon size={14} /></span>List in minutes with a guided setup</li>
-          <li><span><CheckIcon size={14} /></span>Instant bookings, no back-and-forth</li>
-          <li><span><CheckIcon size={14} /></span>Partner support whenever you need it</li>
-        </ul>
-        <p className="ar-tag ar">{BRAND_AR} · شريكك في الضيافة</p>
+    <AuthMotion>
+      <SmoothScroll />
+
+      {/* ---------- Video side ---------- */}
+      <aside className="au-photo">
+        <div className="au-photo-img" style={{ backgroundImage: `url(${POSTER})` }} aria-hidden="true">
+          <video className="au-video" src={VIDEO} poster={POSTER} autoPlay muted loop playsInline preload="auto" />
+        </div>
+        <div className="au-photo-shade" aria-hidden="true" />
+
+        <div className="au-story">
+          <span className="au-pill"><i />Partner Hub</span>
+          <h2 className="au-title">
+            <Words text="Your property," /><br />
+            <span className="au-accent"><Words text="beautifully" /></span> <Words text="managed." />
+          </h2>
+          <p className="au-lead">List your place, keep your calendar in sync and welcome guests, all from one calm, simple hub.</p>
+          <ul className="au-points">
+            {POINTS.map((p) => <li key={p.t}><span>{p.icon}</span>{p.t}</li>)}
+          </ul>
+        </div>
       </aside>
 
-      <main className="auth-pane">
-        <div className="auth-top">
+      {/* ---------- Form side ---------- */}
+      <main className="au-pane">
+        <div className="au-top">
+          <Link href="/sign-in" className="au-logo" aria-label={`${BRAND} home`}><Logo height={52} /></Link>
           <CountryPicker look="named" start="IN" />
           <Link href="/sign-in/help" className="chip">Help</Link>
         </div>
         <div className="auth-form">{children}</div>
         <AuthLegal />
       </main>
-    </div>
+    </AuthMotion>
   );
 }
 

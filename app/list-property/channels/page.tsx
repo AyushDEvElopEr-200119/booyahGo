@@ -45,7 +45,7 @@ export default function ChannelsStep() {
               <label htmlFor="url" className="label">Add the link from the travel site where your property is listed</label>
               <div className="import-row">
                 <input id="url" className="input" placeholder="https://www.airbnb.com/rooms/xxxxxxxx" value={url} onChange={(e) => { setUrl(e.target.value); setImported(false); }} />
-                <button className="btn btn-amber" disabled={!validUrl} onClick={() => { update({ listingUrl: url }); setImported(true); }}>Import</button>
+                <button className="btn btn-accent" disabled={!validUrl} onClick={() => { update({ listingUrl: url }); setImported(true); }}>Import</button>
               </div>
               <p className="hint" style={{ marginTop: 8 }}>Example link: https://www.airbnb.com/rooms/xxxxxxxx · <a href="#">Where can I find this link?</a></p>
               {imported && <div className="notice"><CheckIcon size={16} /> Link saved. We&apos;ll use it to pre-fill your listing details.</div>}

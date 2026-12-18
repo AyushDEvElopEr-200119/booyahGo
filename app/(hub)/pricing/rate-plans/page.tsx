@@ -31,7 +31,7 @@ export default function RatePlansPage() {
             key={p.id} title={p.name}
             aside={<Switch hideLabel label={`${p.name} is on sale`} on={p.active} onChange={(active) => set("plans", (ps) => ps.map((x) => (x.id === p.id ? { ...x, active } : x)), active ? `${p.name} is on sale` : `${p.name} is paused`)} />}
           >
-            <p style={{ marginBottom: 12 }}><span className={`pill ${p.active ? "pill-green" : "pill-grey"}`}>{p.active ? "On sale" : "Paused"}</span></p>
+            <p style={{ marginBottom: 12 }}><span className={`pill ${p.active ? "pill-ok" : "pill-grey"}`}>{p.active ? "On sale" : "Paused"}</span></p>
             <p>{p.cancel}</p>
             <p>{p.meals}</p>
             <p>{p.minStay > 1 ? `Minimum ${plural(p.minStay, "night")}` : "No minimum stay"}</p>

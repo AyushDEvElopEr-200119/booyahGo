@@ -53,7 +53,7 @@ export default function WizardShell({ children, progress }: { children: React.Re
   return (
     <div className="wz">
       <aside className="rail">
-        <Link href="/dashboard" className="brand" aria-label={`${BRAND} home`}><Logo tone="light" height={62} /></Link>
+        <Link href="/dashboard" className="brand" aria-label={`${BRAND} home`}><Logo height={62} /></Link>
         <h2>List your property</h2>
         <Stepper {...progress} />
         <div className="rail-help">

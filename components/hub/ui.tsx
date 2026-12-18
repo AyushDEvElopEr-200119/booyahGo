@@ -10,7 +10,7 @@ export function Page({ section, title, lead, actions, sample, children }: { sect
     <div className="main">
       <header className="topbar hub-top">
         <div className="hello">
-          <div className="eyebrow">{section}{sample && <span className="pill pill-amber">Sample data</span>}</div>
+          <div className="eyebrow">{section}{sample && <span className="pill pill-warn">Sample data</span>}</div>
           <h1>{title}</h1>
           <p>{lead}</p>
         </div>
